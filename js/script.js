@@ -201,7 +201,6 @@ function showVideo(x) {
     }
   }
 }
-
 function showVideo_1(x) {
   // Lấy ra tất cả các phần tử có class "image_1"
   var images = document.getElementsByClassName("image_1");
@@ -220,22 +219,3 @@ function showVideo_1(x) {
     }
   }
 }
-
-// Modal
-var modal = document.getElementById("myModal");
-var span = document.getElementsByClassName("close")[0];
-var video = document.getElementById("video-intro-modal");
-var videoWrapper = document.querySelector(".video-wrapper");
-window.onload = function () {
-  modal.style.display = "block";
-};
-span.onclick = function () {
-  modal.style.display = "none";
-  video.pause();
-};
-window.onclick = function (event) {
-  if (event.target == videoWrapper) {
-    modal.style.display = "none";
-    video.pause();
-  }
-};
