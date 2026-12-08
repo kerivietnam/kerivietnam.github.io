@@ -1,6 +1,6 @@
 {
-  "serverWebadmin": "https://npf.dvqt.vn/namphuongfoods/",
-  "serverWebclient": "https://npf.dvqt.vn/namphuongfoods/",
+  "serverWebadmin": "http://136.119.24.111:8080/namphuongfoods/",
+  "serverWebclient": "http://136.119.24.111:8080/namphuongfoods/",
   "serverApicheckin": "http://34.177.85.100:8080/namphuongfoods/api/checkin/",
   "serverApichat": "http://34.177.85.100:8080/namphuongfoods/api/chat/",
   "serverApitoken": "http://34.177.85.100:8080/namphuongfoods/api/savetoken/"
