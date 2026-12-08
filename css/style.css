@@ -603,3 +603,73 @@ Google translate
         width: 100%;
     }
 }
+
+/* Warranty Policy Section - Scrollable content */
+.warranty-policy {
+    width: 100%;
+    max-height: 32rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+    padding-right: 0.5rem;
+}
+
+.warranty-policy-section {
+    width: 100%;
+    margin: 0 0 1rem;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.75rem;
+}
+
+.warranty-policy-section summary {
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.6;
+    padding: 0.5rem 0;
+    color: #fff;
+    transition: color 0.2s ease;
+}
+
+.warranty-policy-section summary:hover {
+    color: #e50914;
+}
+
+.warranty-policy-section[open] summary {
+    color: #e50914;
+    margin-bottom: 0.5rem;
+}
+
+.warranty-policy-section p,
+.warranty-policy-section ul {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.warranty-policy-section ul {
+    padding-left: 1.5rem;
+}
+
+.warranty-policy-section li {
+    margin: 0.25rem 0;
+    color: #fff;
+}
+
+/* Custom scrollbar for warranty policy */
+.warranty-policy::-webkit-scrollbar {
+    width: 8px;
+}
+
+.warranty-policy::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.warranty-policy::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.warranty-policy::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
