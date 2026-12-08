@@ -10,43 +10,13 @@
     var languageAliases = {
         jp: 'ja'
     };
-    var vietnameseOverrides = {
-        'Android App': 'Ứng dụng Android',
-        'iOS App': 'Ứng dụng iOS',
-        'Windows Desktop App': 'Ứng dụng máy tính Windows',
-        'MACOS App': 'Ứng dụng macOS',
-        'Background Processing Batch': 'Xử lý nền theo lô',
-        'Your browser does not support the video tag.': 'Trình duyệt của bạn không hỗ trợ phát video.',
-        'HOT': 'NỔI BẬT'
-    };
-    var translationOverrides = {
-        ja: {
-            'Công ty Keri thành lập ngày 04/04/2019, hoạt động trong lĩnh vực công nghệ thông tin và truyền thông.':
-                'Keri社は2019年4月4日に設立され、情報通信技術分野で事業を展開しています。',
-            '2. Công ty Keri viết những phần mềm loại gì và thể loại nào?':
-                '2. Keri社はどのような種類のソフトウェアを開発していますか？',
-            'Bán phần mềm dạng dịch vụ (SaaS)': 'サービスとしてのソフトウェア（SaaS）',
-            WEB: 'Web',
-            WINDOWS: 'Windows',
-            MAC: 'macOS',
-            LINUX: 'Linux',
-            ANDROID: 'Android',
-            IOS: 'iOS',
-            'CÔNG TY TNHH GIẢI PHÁP PHẦN MỀM ĐIỆN TOÁN ĐÁM MÂY KERI- MST: 0315609853':
-                'KERIクラウドコンピューティングソフトウェアソリューション有限責任会社 - 税コード: 0315609853',
-            'Trụ Sở: Tòa Nhà Sbi, Lô 6b, Đường Số 3, Công Viên Phần Mềm Quang Trung, Phường Tân Chánh Hiệp, Quận 12, Thành Phố Hồ Chí Minh, Việt Nam':
-                '本社: SBIビル、6B区画、3番通り、クアンチュン・ソフトウェアパーク、タンチャインヒエップ坊、12区、ホーチミン市、ベトナム',
-            'Điện thoại': '電話',
-            'Kỹ thuật: 0337099459': '技術サポート: 0337099459'
-        }
-    };
-    var units = [];
-    var activeRequest = 0;
     var picker;
     var label;
     var menu;
     var toggle;
     var status;
+    var selectedLanguage;
+    var widgetApplyRequest = 0;
 
     function normalizeLanguageCode(code) {
         if (!code) {
@@ -55,162 +25,6 @@
 
         var baseCode = String(code).trim().toLowerCase().replace(/_/g, '-').split('-')[0];
         return languageAliases[baseCode] || baseCode;
-    }
-
-    function addUnit(node, value, isElement) {
-        if (!value || !value.trim()) {
-            return;
-        }
-
-        var leading = value.match(/^\s*/)[0];
-        var trailing = value.match(/\s*$/)[0];
-        var text = value.trim().replace(/\s+/g, ' ');
-        if (!text) {
-            return;
-        }
-
-        units.push({
-            node: node,
-            isElement: isElement,
-            group: getFaqGroup(node),
-            original: value,
-            leading: leading,
-            trailing: trailing,
-            text: text
-        });
-    }
-
-    function getFaqGroup(node) {
-        var element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
-        return element.closest('#nmhp-card-faq-accordion li');
-    }
-
-    function collectUnits() {
-        var ignored = 'script,style,noscript,svg,iframe,canvas,textarea,input,select,option,#language-picker,[aria-hidden="true"]';
-        var elements = document.body.querySelectorAll('*');
-        var pageTitle = document.querySelector('title');
-
-        if (pageTitle) {
-            addUnit(pageTitle, pageTitle.textContent, true);
-        }
-
-        Array.prototype.forEach.call(elements, function (element) {
-            if (element.closest(ignored)) {
-                return;
-            }
-
-            if (element.children.length === 0) {
-                addUnit(element, element.textContent, true);
-                return;
-            }
-
-            Array.prototype.forEach.call(element.childNodes, function (node) {
-                if (node.nodeType === Node.TEXT_NODE) {
-                    addUnit(node, node.nodeValue, false);
-                }
-            });
-        });
-    }
-
-    function setUnitContent(unit, value) {
-        if (unit.isElement) {
-            unit.node.textContent = value;
-        } else {
-            unit.node.nodeValue = value;
-        }
-    }
-
-    function restoreUnits() {
-        units.forEach(function (unit) {
-            setUnitContent(unit, unit.original);
-        });
-    }
-
-    function applyVietnameseOverrides() {
-        units.forEach(function (unit) {
-            var value = vietnameseOverrides[unit.text];
-            if (value) {
-                setUnitContent(unit, unit.leading + value + unit.trailing);
-            }
-        });
-    }
-
-    function makeBatches() {
-        var batches = [];
-        var batch = [];
-        var length = 0;
-        var group = null;
-
-        units.forEach(function (unit) {
-            var nextLength = unit.text.length + (batch.length ? 1 : 0);
-            if (batch.length && (unit.group !== group || length + nextLength > 1400)) {
-                batches.push(batch);
-                batch = [];
-                length = 0;
-                nextLength = unit.text.length;
-            }
-
-            if (!batch.length) {
-                group = unit.group;
-            }
-            batch.push(unit);
-            length += nextLength;
-        });
-
-        if (batch.length) {
-            batches.push(batch);
-        }
-
-        return batches;
-    }
-
-    function translateBatch(batch, language) {
-        var query = batch.map(function (unit) {
-            return unit.text;
-        }).join('\n');
-        var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=vi&tl='
-            + encodeURIComponent(language) + '&dt=t&q=' + encodeURIComponent(query);
-
-        return fetch(url).then(function (response) {
-            if (!response.ok) {
-                throw new Error('Translation request failed with status ' + response.status);
-            }
-            return response.json();
-        }).then(function (result) {
-            if (!result[0] || !Array.isArray(result[0])) {
-                throw new Error('Translation response did not contain translated text');
-            }
-
-            var lines = result[0].map(function (segment) {
-                return segment[0];
-            }).join('').split(/\r?\n/);
-
-            if (lines.length !== batch.length) {
-                throw new Error('Translation response did not preserve text boundaries');
-            }
-
-            return lines.map(function (line) {
-                return line.trim();
-            });
-        });
-    }
-
-    function translateUnits(language, requestId) {
-        var batches = makeBatches();
-        return Promise.all(batches.map(function (batch) {
-            return translateBatch(batch, language);
-        })).then(function (translatedBatches) {
-            if (requestId !== activeRequest) {
-                return;
-            }
-
-            var translated = Array.prototype.concat.apply([], translatedBatches);
-            var overrides = translationOverrides[language] || {};
-            units.forEach(function (unit, index) {
-                var value = unit.leading + (overrides[unit.text] || translated[index]) + unit.trailing;
-                setUnitContent(unit, value);
-            });
-        });
     }
 
     function updateLanguageQuery(language) {
@@ -223,43 +37,93 @@
         window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     }
 
+    function applyLanguageToWidget(language, requestId, attempt) {
+        if (requestId !== widgetApplyRequest) {
+            return;
+        }
+
+        var combo = document.querySelector('#google_translate_element .goog-te-combo')
+            || document.querySelector('.goog-te-combo');
+        var code = language.code;
+        var languageAvailable = combo && (!code || Array.prototype.some.call(combo.options, function (option) {
+            return option.value === code;
+        }));
+        if (!languageAvailable) {
+            if (attempt >= 50) {
+                status.textContent = combo
+                    ? 'Ngôn ngữ này hiện không được hỗ trợ.'
+                    : 'Không tải được Google Dịch. Hãy kiểm tra kết nối rồi thử lại.';
+                status.hidden = false;
+                console.error(combo
+                    ? 'Google Translate widget does not support ' + language.code + '.'
+                    : 'Google Translate widget did not become ready.');
+                return;
+            }
+
+            status.textContent = 'Đang kết nối dịch vụ dịch…';
+            status.hidden = false;
+            window.setTimeout(function () {
+                applyLanguageToWidget(language, requestId, attempt + 1);
+            }, 200);
+            return;
+        }
+
+        combo.value = code;
+        combo.dispatchEvent(new Event('change'));
+        status.hidden = true;
+    }
+
+    function requestWidgetLanguage(language) {
+        var requestId = ++widgetApplyRequest;
+        applyLanguageToWidget(language, requestId, 0);
+    }
+
     function setLanguage(language, updateUrl) {
-        var requestId = ++activeRequest;
+        selectedLanguage = language;
         localStorage.setItem('keri-language', language.code);
         if (updateUrl) {
             updateLanguageQuery(language);
         }
+
         label.textContent = language.label;
         document.documentElement.lang = language.code;
         menu.hidden = true;
         toggle.setAttribute('aria-expanded', 'false');
-        restoreUnits();
+        requestWidgetLanguage(language);
+    }
 
-        if (language.code === 'vi') {
-            applyVietnameseOverrides();
-            status.hidden = true;
-            return;
-        }
+    function loadGoogleTranslateWidget() {
+        var container = document.createElement('div');
+        container.id = 'google_translate_element';
+        container.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(container);
 
-        status.textContent = 'Đang dịch…';
-        status.hidden = false;
-        translateUnits(language.code, requestId).then(function () {
-            if (requestId === activeRequest) {
-                status.hidden = true;
-            }
-        }).catch(function (error) {
-            if (requestId === activeRequest) {
-                status.textContent = 'Không thể dịch đầy đủ. Hãy thử lại.';
-                status.hidden = false;
-                console.error('Page translation failed:', error);
-            }
-        });
+        window.googleTranslateElementInit = function () {
+            new window.google.translate.TranslateElement({
+                pageLanguage: 'vi',
+                includedLanguages: 'vi,en,de,fr,ja,ko',
+                autoDisplay: false
+            }, 'google_translate_element');
+            requestWidgetLanguage(selectedLanguage);
+        };
+
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        script.onerror = function () {
+            status.textContent = 'Không tải được Google Dịch. Hãy kiểm tra kết nối rồi thử lại.';
+            status.hidden = false;
+            console.error('Could not load the Google Translate widget script.');
+        };
+        document.head.appendChild(script);
     }
 
     function createLanguagePicker() {
         var style = document.createElement('style');
         style.textContent = [
             '#language-picker { position: fixed; top: 28px; right: 28px; z-index: 2147483647; font-family: Arial, Helvetica, sans-serif; }',
+            'html.translated-ltr #language-picker, html.translated-rtl #language-picker { top: 76px; }',
+            '#google_translate_element { height: 1px; left: -10000px; overflow: hidden; position: fixed; top: 0; width: 1px; }',
             '#language-picker-toggle { align-items: center; background: #71859f; border: 2px solid #fff; border-radius: 7px; box-shadow: 0 0 0 2px rgba(32, 48, 66, .55); box-sizing: border-box; color: #fff; cursor: pointer; display: flex; font-size: 20px; height: 50px; justify-content: space-between; padding: 8px 22px; width: 166px; }',
             '#language-picker-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }',
             '#language-picker-chevron { border-bottom: 2px solid #fff; border-right: 2px solid #fff; height: 7px; margin-left: 8px; transform: rotate(45deg) translateY(-2px); width: 7px; }',
@@ -342,7 +206,6 @@
 
     function initialize() {
         createLanguagePicker();
-        collectUnits();
 
         var requestedLanguage = normalizeLanguageCode(
             new URLSearchParams(window.location.search).get('lang')
@@ -361,13 +224,10 @@
             localStorage.setItem('keri-language', language.code);
         }
 
+        selectedLanguage = language;
         label.textContent = language.label;
         document.documentElement.lang = language.code;
-        if (language.code !== 'vi') {
-            setLanguage(language, false);
-        } else {
-            applyVietnameseOverrides();
-        }
+        loadGoogleTranslateWidget();
     }
 
     if (document.readyState === 'loading') {
