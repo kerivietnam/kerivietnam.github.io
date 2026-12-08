@@ -7,6 +7,9 @@
         { code: 'ja', label: '日本語' },
         { code: 'ko', label: '한국어' }
     ];
+    var languageAliases = {
+        jp: 'ja'
+    };
     var vietnameseOverrides = {
         'Android App': 'Ứng dụng Android',
         'iOS App': 'Ứng dụng iOS',
@@ -44,6 +47,15 @@
     var menu;
     var toggle;
     var status;
+
+    function normalizeLanguageCode(code) {
+        if (!code) {
+            return '';
+        }
+
+        var baseCode = String(code).trim().toLowerCase().replace(/_/g, '-').split('-')[0];
+        return languageAliases[baseCode] || baseCode;
+    }
 
     function addUnit(node, value, isElement) {
         if (!value || !value.trim()) {
@@ -332,12 +344,16 @@
         createLanguagePicker();
         collectUnits();
 
-        var requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+        var requestedLanguage = normalizeLanguageCode(
+            new URLSearchParams(window.location.search).get('lang')
+        );
         var language = languages.filter(function (item) {
             return item.code === requestedLanguage;
         })[0];
         if (!language) {
-            var savedLanguage = localStorage.getItem('keri-language') || 'vi';
+            var savedLanguage = normalizeLanguageCode(
+                localStorage.getItem('keri-language') || 'vi'
+            );
             language = languages.filter(function (item) {
                 return item.code === savedLanguage;
             })[0] || languages[0];
