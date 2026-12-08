@@ -44,19 +44,39 @@
 
         var combo = document.querySelector('#google_translate_element .goog-te-combo')
             || document.querySelector('.goog-te-combo');
-        var code = language.code;
-        var languageAvailable = combo && (!code || Array.prototype.some.call(combo.options, function (option) {
+        
+        // For Vietnamese (original language), we use empty string to show original content
+        // For other languages including English, we use the language code
+        var code = language.code === 'vi' ? '' : language.code;
+        
+        // Check if combo exists first
+        if (!combo) {
+            if (attempt >= 50) {
+                status.textContent = 'Không tải được Google Dịch. Hãy kiểm tra kết nối rồi thử lại.';
+                status.hidden = false;
+                console.error('Google Translate widget did not become ready.');
+                return;
+            }
+
+            status.textContent = 'Đang kết nối dịch vụ dịch…';
+            status.hidden = false;
+            window.setTimeout(function () {
+                applyLanguageToWidget(language, requestId, attempt + 1);
+            }, 200);
+            return;
+        }
+        
+        // For Vietnamese (empty code), always allow
+        // For other languages, check if the option exists
+        var languageAvailable = code === '' || Array.prototype.some.call(combo.options, function (option) {
             return option.value === code;
-        }));
+        });
+        
         if (!languageAvailable) {
             if (attempt >= 50) {
-                status.textContent = combo
-                    ? 'Ngôn ngữ này hiện không được hỗ trợ.'
-                    : 'Không tải được Google Dịch. Hãy kiểm tra kết nối rồi thử lại.';
+                status.textContent = 'Ngôn ngữ này hiện không được hỗ trợ.';
                 status.hidden = false;
-                console.error(combo
-                    ? 'Google Translate widget does not support ' + language.code + '.'
-                    : 'Google Translate widget did not become ready.');
+                console.error('Google Translate widget does not support ' + language.code + '.');
                 return;
             }
 
