@@ -4,6 +4,47 @@
     scroll-behavior: smooth;
 }
 
+.ai-agent-section {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.ai-agent-section img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.75rem 0 1rem;
+}
+
+.ai-agent-section h4 {
+    margin: 1rem 0 0.75rem;
+    font-size: 1.1em;
+}
+
+.software-subsections {
+    width: 100%;
+    max-height: 32rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+    padding-right: 0.25rem;
+}
+
+.software-subsection {
+    width: 100%;
+    margin: 0 0 0.5rem;
+}
+
+.software-subsection summary {
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.software-subsection[open] {
+    padding-bottom: 0.25rem;
+}
+
 .default-ltr-cache-1jy94d .logo {
     font-family: inherit;
     font-size: 3em;
