@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add i18n Attributes Tool</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        textarea { width: 100%; height: 400px; font-family: monospace; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px 5px; cursor: pointer; }
+        .success { color: green; font-weight: bold; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>🌐 Add i18n Attributes Tool</h1>
+    <p class="info">This tool will help you add data-i18n attributes to all text elements automatically.</p>
+    
+    <h3>Instructions:</h3>
+    <ol>
+        <li>Open your index.html in a browser</li>
+        <li>Open Developer Console (F12)</li>
+        <li>Copy and paste the script below into the console</li>
+        <li>Press Enter to run</li>
+        <li>Copy the generated translations JSON</li>
+    </ol>
+    
+    <h3>Script to run in Console:</h3>
+    <textarea id="script" readonly>(function() {
+    var translations = { vi: {}, en: {} };
+    var counter = 0;
+    
+    // Helper: Generate key from text
+    function makeKey(text) {
+        var clean = text.trim().substring(0, 40)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_|_$/g, '');
+        return clean || ('key_' + counter);
+    }
+    
+    // Find all text nodes
+    function getTextNodes(node) {
+        var textNodes = [];
+        if (node.nodeType === 3 && node.textContent.trim()) {
+            textNodes.push(node);
+        } else {
+            for (var i = 0; i < node.childNodes.length; i++) {
+                textNodes = textNodes.concat(getTextNodes(node.childNodes[i]));
+            }
+        }
+        return textNodes;
+    }
+    
+    // Process all sections
+    var sections = document.querySelectorAll('[data-uia*="card"]');
+    sections.forEach(function(section) {
+        // Get all h1, h2, h3, p, b, span with text
+        var elements = section.querySelectorAll('h1, h2, h3, p, b, span, a, button, li');
+        
+        elements.forEach(function(el) {
+            if (el.hasAttribute('data-i18n')) return; // Skip if already has
+            
+            var text = el.textContent.trim();
+            if (!text || text.length < 2) return;
+            
+            // Check if element has only text (no child elements with significant text)
+            var hasSignificantChildren = false;
+            for (var i = 0; i < el.children.length; i++) {
+                if (el.children[i].textContent.trim().length > 0) {
+                    hasSignificantChildren = true;
+                    break;
+                }
+            }
+            
+            if (!hasSignificantChildren || el.children.length === 0) {
+                var key = makeKey(text);
+                // Make key unique
+                var origKey = key;
+                var num = 1;
+                while (translations.vi[key]) {
+                    key = origKey + '_' + num++;
+                }
+                
+                el.setAttribute('data-i18n', key);
+                translations.vi[key] = text;
+                translations.en[key] = text; // Copy for now, translate later
+                counter++;
+            }
+        });
+    });
+    
+    console.log('✅ Added data-i18n to', counter, 'elements');
+    console.log('📋 Vietnamese translations:', JSON.stringify(translations.vi, null, 2));
+    console.log('📝 Copy the HTML now!');
+    
+    return translations;
+})();</textarea>
+    
+    <button onclick="document.getElementById('script').select(); document.execCommand('copy'); alert('Copied!');">
+        📋 Copy Script
+    </button>
+    
+    <h3>After running the script:</h3>
+    <p>1. Right-click on &lt;html&gt; in Elements tab</p>
+    <p>2. Click "Edit as HTML"</p>
+    <p>3. Copy all and paste into your index.html file</p>
+    
+</body>
+</html>

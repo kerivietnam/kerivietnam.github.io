@@ -68,7 +68,8 @@
             if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
                 element.placeholder = translation;
             } else {
-                element.textContent = translation;
+                // Use innerHTML to support HTML tags like <br />
+                element.innerHTML = translation;
             }
         });
 
@@ -83,6 +84,8 @@
 
         // Update URL query parameter
         updateLanguageQuery(lang);
+
+        document.dispatchEvent(new CustomEvent('keri:languageapplied', { detail: { lang: lang } }));
     }
 
     function updateLanguageQuery(lang) {

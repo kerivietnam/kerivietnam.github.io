@@ -3164,14 +3164,16 @@
         }
         
         .default-ltr-cache-n5fvzt.active {
-            max-height: 75rem;
+            max-height: min(90vh, 90rem);
+            overflow-y: auto;
             padding-bottom: 1.5rem;
             padding-top: 1.5rem;
             visibility: visible;
         }
         
         .default-ltr-cache-n5fvzt[data-is-open="true"] {
-            max-height: 75rem;
+            max-height: min(90vh, 90rem);
+            overflow-y: auto;
             padding-bottom: 1.5rem;
             padding-top: 1.5rem;
         }
@@ -3706,7 +3708,7 @@
                                             <div data-uia="language-picker-header+container"
                                                 class="e4lanwg1 default-ltr-cache-11x5bv4 ea3diy34">
                                                 <label for="19a810ac70307" data-uia="language-picker-header+label"
-                                                    class="default-ltr-cache-ftuahm ea3diy31">Các dự án</label>
+                                                    class="default-ltr-cache-ftuahm ea3diy31" data-i18n="projects_label">Các dự án</label>
                                                 <div class="default-ltr-cache-dk343m ea3diy33">
                                                     <div role="img" aria-hidden="true"
                                                         class="default-ltr-cache-iyxs8w e19utwz74">
@@ -3719,9 +3721,9 @@
                                                             Dự án đã thực hiện
                                                         </button>
                                                         <div class="dropdown-menu" aria-labelledby="project_big">
-                                                            <a class="dropdown-item" href="#">Mobile App</a>
-                                                            <a class="dropdown-item" href="#">Web App</a>
-                                                            <a class="dropdown-item" href="#">Desktop</a>
+                                                            <a class="dropdown-item" href="#" data-i18n="mobile_app">Mobile App</a>
+                                                            <a class="dropdown-item" href="#" data-i18n="web_app_menu">Web App</a>
+                                                            <a class="dropdown-item" href="#" data-i18n="desktop">Desktop</a>
                                                             <!-- <a class="dropdown-item" href="#vietphongphu">Vietphongphu</a> -->
                                                         </div>
                                                     </div>
@@ -3869,14 +3871,13 @@
                                     <div id="vietphongphu" class=" default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+downloadAndWatch">
                                         <div class="default-ltr-cache-51sor6 e1yzhtxy0">
                                             <div class="default-ltr-cache-ogx8b3 e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7 text-center">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7 text-center" data-i18n="section1_title">
                                                     1. Phần mềm bất động sản
                                                 </h2>
 
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
-                                                    <br /> <b>MUA BÁN BĐS & CRM</b>
-                                                    <br />Quản lý bất động sản, khách hàng và doanh thu
-                                                    <br />Ứng dụng quản lý CRM bất động sản
+                                                    <br /> <b data-i18n="section1_subtitle">MUA BÁN BĐS & CRM</b>
+                                                    <br /><span data-i18n="section1_desc">Quản lý bất động sản, khách hàng và doanh thu<br />Ứng dụng quản lý CRM bất động sản</span>
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
                                                     <div>
@@ -3908,16 +3909,16 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+watchOnDevice">
                                         <div class="default-ltr-cache-b2rltc e1yzhtxy0">
                                             <div class="default-ltr-cache-tmevzf e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section2_title">
                                                     2. KERI
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
 
                                                 </p>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
-                                                    <b>Chất lượng tốt trong thời gian ngắn</b>
+                                                    <b data-i18n="section2_subtitle">Chất lượng tốt trong thời gian ngắn</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section2_desc">
                                                     Ứng dụng về giải trí và đồ dùng cho mẹ và bé
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -3952,13 +3953,13 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+kidsValueProp">
                                         <div class="default-ltr-cache-51sor6 e1yzhtxy0">
                                             <div class="default-ltr-cache-ogx8b3 e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section3_title">
                                                     3. Phần mềm báo giá kiểm định
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
-                                                    <b>Chất lượng tốt trong thời gian ngắn</b>
+                                                    <b data-i18n="section3_subtitle">Chất lượng tốt trong thời gian ngắn</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section3_desc">
                                                     Ứng dụng báo giá và tính lương cho nhân sự ngành kiểm định
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -3984,16 +3985,16 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+watchOnDevice">
                                         <div class="default-ltr-cache-b2rltc e1yzhtxy0">
                                             <div class="default-ltr-cache-tmevzf e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section4_title">
                                                     4. Phần mềm quản lý bé trường mầm non
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
 
                                                 </p>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
-                                                    <b>Chất lượng tốt trong thời gian ngắn</b>
+                                                    <b data-i18n="section4_subtitle">Chất lượng tốt trong thời gian ngắn</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section4_desc">
                                                     Ứng dụng quản lý bé tại trường mầm non
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4029,13 +4030,13 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+kidsValueProp">
                                         <div class="default-ltr-cache-51sor6 e1yzhtxy0">
                                             <div class="default-ltr-cache-ogx8b3 e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section5_title">
                                                     5. Tổ chức sự kiện
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
-                                                    <b>Tổ chức sự kiện</b>
+                                                    <b data-i18n="section5_subtitle">Tổ chức sự kiện</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section5_desc">
                                                     Tổ chức sự kiện, check in sự kiện, bốc thăm trúng trưởng
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4063,16 +4064,16 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+watchOnDevice">
                                         <div class="default-ltr-cache-b2rltc e1yzhtxy0">
                                             <div class="default-ltr-cache-tmevzf e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section6_title">
                                                     6. Phần mềm y tế
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
 
                                                 </p>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
-                                                    <b>Quản lý y tế</b>
+                                                    <b data-i18n="section6_subtitle">Quản lý y tế</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section6_desc">
                                                     Ứng dụng dùng để xem lịch khám, đặt lịch, xem thông tin
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4108,13 +4109,13 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+kidsValueProp">
                                         <div class="default-ltr-cache-51sor6 e1yzhtxy0">
                                             <div class="default-ltr-cache-ogx8b3 e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section7_title">
                                                     7. Hệ thống quản lý bán hàng dịch vụ phụ tùng và bán xe
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
-                                                    <b>Bán hàng dịch vụ, bán xe, in hợp đồng mua xe, ký duyệt</b>
+                                                    <b data-i18n="section7_subtitle">Bán hàng dịch vụ, bán xe, in hợp đồng mua xe, ký duyệt</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section7_desc">
                                                     Ứng dụng về giải trí và đồ dùng cho mẹ và bé
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4141,14 +4142,14 @@
                                         <div class="default-ltr-cache-b2rltc e1yzhtxy0">
 
                                             <div class="default-ltr-cache-tmevzf e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section8_title">
                                                     8. Phần mềm quản lý văn thư
                                                 </h2>
 
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
-                                                    <b>Quản lý văn thư</b>
+                                                    <b data-i18n="section8_subtitle">Quản lý văn thư</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section8_desc">
                                                     Ứng dụng dùng để quản lí các danh mục thư pháp, văn thư, các loại hợp đồng
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4177,13 +4178,13 @@
                                     <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-animation+kidsValueProp">
                                         <div class="default-ltr-cache-51sor6 e1yzhtxy0">
                                             <div class="default-ltr-cache-ogx8b3 e1yzhtxy4">
-                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                                <h2 data-uia="nmhp-card-animation-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="section9_title">
                                                     9. Phần mềm quản lý người xuất khẩu lao động
                                                 </h2>
                                                 <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-1ndpmgo e1yzhtxy6">
-                                                    <b>Quản lý người xuất khẩu lao động</b>
+                                                    <b data-i18n="section9_subtitle">Quản lý người xuất khẩu lao động</b>
                                                 </p>
-                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6">
+                                                <p data-uia="nmhp-card-animation-text-subtitle" class="default-ltr-cache-2ndpmgo e1yzhtxy6" data-i18n="section9_desc">
                                                     Ứng dụng dùng để quản lí người xuất khẩu lao động, thu chi, chi phí
                                                 </p>
                                                 <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4231,7 +4232,7 @@
                                 <div class="default-ltr-cache-dm6jit e1yzhtxy5" data-uia="nmhp-card-faq">
                                     <div class="default-ltr-cache-ibyvrn e1yzhtxy0">
                                         <div class="default-ltr-cache-1dvfrvc e1yzhtxy4">
-                                            <h2 data-uia="nmhp-card-faq-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7">
+                                            <h2 data-uia="nmhp-card-faq-text-title" class="default-ltr-cache-19f4kxn e1yzhtxy7" data-i18n="faq_title">
                                                 Câu hỏi thường gặp
                                             </h2>
                                             <div class="default-ltr-cache-1asgq30 e1yzhtxy3">
@@ -4239,9 +4240,7 @@
                                                     <li class="e1tuurd62 default-ltr-cache-1vunuwp">
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="true" aria-controls="content--nmhp-card-faq-accordion--0" id="button--nmhp-card-faq-accordion--0" data-uia="nmhp-card-faq-accordion+button-0" class="btn-nmhp-parent btn-nmhp-0 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
-                                                            <span data-uia="nmhp-card-faq-accordion+what_is_netflix">1.
-                                                                Thông
-                                                                tin công ty KERI</span><svg width="24" height="24"
+                                                            <span data-uia="nmhp-card-faq-accordion+what_is_netflix" data-i18n="faq1_q">1. Thông tin công ty KERI</span><svg width="24" height="24"
                                                                 viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4253,7 +4252,7 @@
                                                         </button>
                                                         </h3>
                                                         <div aria-labelledby="button--nmhp-card-faq-accordion--0" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <span id="" data-uia="">
+                                                            <span id="" data-uia="" data-i18n="faq1_a">
                                                             Công ty Keri thành lập ngày 04/04/2019, hoạt động trong lĩnh
                                                             vực
                                                             công nghệ thông tin và truyền thông.<br />
@@ -4283,10 +4282,7 @@
                                                     <li class="e1tuurd62 default-ltr-cache-1vunuwp">
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="false" aria-controls="content--nmhp-card-faq-accordion--1" id="button--nmhp-card-faq-accordion--1" data-uia="nmhp-card-faq-accordion+button-1" class="btn-nmhp-parent btn-nmhp-1 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
-                                                            <span data-uia="nmhp-card-faq-accordion+cost">2. Công ty
-                                                                Keri
-                                                                viết
-                                                                những phần mềm loại gì và thể loại nào?</span><svg
+                                                            <span data-uia="nmhp-card-faq-accordion+cost" data-i18n="faq2_q">2. Công ty Keri viết những phần mềm loại gì và thể loại nào?</span><svg
                                                                 width="24" height="24" viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4298,7 +4294,7 @@
                                                         </button>
                                                         </h3>
                                                         <div id="content--nmhp-card-faq-accordion--1" aria-labelledby="button--nmhp-card-faq-accordion--1" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <span id="" data-uia="">
+                                                            <span id="" data-uia="" data-i18n="faq2_a">
                                                             2.1. Viết ứng dụng đa nền tảng, có thể chạy trên các nền tảng sau:
                                                             <ul>
                                                                 <li>
@@ -4490,10 +4486,7 @@
                                                     <li class="e1tuurd62 default-ltr-cache-1vunuwp">
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="false" aria-controls="content--nmhp-card-faq-accordion--2" id="button--nmhp-card-faq-accordion--2" data-uia="nmhp-card-faq-accordion+button-2" class="btn-nmhp-parent btn-nmhp-2 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
-                                                            <span data-uia="nmhp-card-faq-accordion+where_to_watch">3.
-                                                                Phần
-                                                                mềm
-                                                                có thể cài đặt ở đâu?</span><svg width="24" height="24"
+                                                            <span data-uia="nmhp-card-faq-accordion+where_to_watch" data-i18n="faq3_q">3. Phần mềm có thể cài đặt ở đâu?</span><svg width="24" height="24"
                                                                 viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4505,7 +4498,7 @@
                                                         </button>
                                                         </h3>
                                                         <div id="content--nmhp-card-faq-accordion--2" aria-labelledby="button--nmhp-card-faq-accordion--2" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <span id="" data-uia="">
+                                                            <span id="" data-uia="" data-i18n="faq3_a">
                                                             3.1. Nếu là ứng dụng web sẽ có thể cài ở 2 nơi:
                                                             <ul>
                                                                 <li>
@@ -4561,7 +4554,7 @@
                                                     <li class="e1tuurd62 default-ltr-cache-1vunuwp">
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="false" aria-controls="content--nmhp-card-faq-accordion--3" id="button--nmhp-card-faq-accordion--3" data-uia="nmhp-card-faq-accordion+button-3" class="btn-nmhp-parent btn-nmhp-3 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
-                                                            <span data-uia="nmhp-card-faq-accordion+cancel">4. Chi phí và thời gian triển khai phần mềm như thế nào?</span><svg width="24"
+                                                            <span data-uia="nmhp-card-faq-accordion+cancel" data-i18n="faq4_q">4. Chi phí và thời gian triển khai phần mềm như thế nào?</span><svg width="24"
                                                                 height="24" viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4573,7 +4566,7 @@
                                                         </button>
                                                         </h3>
                                                         <div id="content--nmhp-card-faq-accordion--3" aria-labelledby="button--nmhp-card-faq-accordion--3" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <div data-uia="">
+                                                            <div data-uia="" data-i18n="faq4_a">
                                                                 <p>Chi phí và thời gian triển khai phụ thuộc vào khối lượng công việc, số lượng chức năng và mức độ phức tạp của từng hệ thống.</p>
                                                                 <p>Tùy theo nhu cầu thực tế, phần mềm có thể được triển khai theo từng giai đoạn, giúp khách hàng sớm đưa các chức năng cần thiết vào sử dụng mà không phải chờ hoàn thiện toàn bộ hệ thống.</p>
                                                                 <p>Thời gian triển khai có thể chỉ từ 4 tuần đối với những phần mềm có phạm vi phù hợp. Với các hệ thống có quy mô và yêu cầu phức tạp hơn, thời gian sẽ được xác định cụ thể sau khi khảo sát
@@ -4586,7 +4579,7 @@
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="false" aria-controls="content--nmhp-card-faq-accordion--4" id="button--nmhp-card-faq-accordion--4" data-uia="nmhp-card-faq-accordion+button-4" class="btn-nmhp-parent btn-nmhp-4 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
                                                             <span
-                                                                data-uia="nmhp-card-faq-accordion+what_to_watch_nft">5. Chính sách bảo hành, bảo trì và hỗ trợ kỹ thuật</span><svg width="24"
+                                                                data-uia="nmhp-card-faq-accordion+what_to_watch_nft" data-i18n="faq5_q">5. Chính sách bảo hành, bảo trì và hỗ trợ kỹ thuật</span><svg width="24"
                                                                 height="24" viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4598,7 +4591,7 @@
                                                         </button>
                                                         </h3>
                                                         <div id="content--nmhp-card-faq-accordion--4" aria-labelledby="button--nmhp-card-faq-accordion--4" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <div class="warranty-policy">
+                                                            <div class="warranty-policy" data-i18n="faq5_a">
                                                                 <details class="warranty-policy-section">
                                                                     <summary>5.1. Thời gian bảo hành</summary>
                                                                     <p>Miễn phí bảo hành và hỗ trợ kỹ thuật trong thời hạn 12 tháng kể từ ngày bàn giao và nghiệm thu phần mềm.</p>
@@ -4656,11 +4649,7 @@
                                                     <li class="e1tuurd62 default-ltr-cache-1vunuwp">
                                                         <h3 content="[object Object]" class="e1tuurd61 default-ltr-cache-5kpdu2">
                                                             <button aria-expanded="false" aria-controls="content--nmhp-card-faq-accordion--5" id="button--nmhp-card-faq-accordion--5" data-uia="nmhp-card-faq-accordion+button-5" class="btn-nmhp-parent btn-nmhp-5 elj7tfr0 default-ltr-cache-1t6kzr4" type="button">
-                                                            <span data-uia="nmhp-card-faq-accordion+kids_value_prop">6.
-                                                                Phần
-                                                                mềm
-                                                                sau khi viết có nâng cấp được không? Chi phí như thế
-                                                                nào?</span><svg width="24" height="24"
+                                                            <span data-uia="nmhp-card-faq-accordion+kids_value_prop" data-i18n="faq6_q">6. Phần mềm sau khi viết có nâng cấp được không? Chi phí như thế nào?</span><svg width="24" height="24"
                                                                 viewBox="0 0 24 24" fill="none"
                                                                 xmlns="http://www.w3.org/2000/svg"
                                                                 class="default-ltr-cache-1tgeghn e1tuurd64"
@@ -4672,7 +4661,7 @@
                                                         </button>
                                                         </h3>
                                                         <div id="content--nmhp-card-faq-accordion--5" aria-labelledby="button--nmhp-card-faq-accordion--5" role="region" data-is-open="false" content="[object Object]" class="e1tuurd60 default-ltr-cache-n5fvzt">
-                                                            <span id="" data-uia="">
+                                                            <span id="" data-uia="" data-i18n="faq6_a">
                                                             6.1. Nâng cấp được. Đây là một trong những tiêu chí hàng đầu
                                                             khi
                                                             phát triển phần mềm tại Keri để phần mềm của khách hàng luôn
