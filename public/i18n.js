@@ -108,10 +108,22 @@
         }
     }
 
+    function getVietnameseHomeUrl() {
+        if (window.location.hostname === 'keri.vn' || window.location.hostname === 'www.keri.vn') {
+            return 'https://keri.vn/';
+        }
+
+        var path = window.location.pathname
+            .replace(/(?:vi|en|de|fr|ja|ko)(?:\/index\.html)?\/?$/i, '')
+            .replace(/index\.html$/i, '');
+        if (!path.endsWith('/')) path += '/';
+        return window.location.origin + path;
+    }
+
     function setLanguage(lang, updateUrl) {
         if (lang === 'vi') {
             localStorage.setItem('keri-language', 'vi');
-            window.location.assign('https://keri.vn/');
+            window.location.assign(getVietnameseHomeUrl());
             return;
         }
 
@@ -248,18 +260,20 @@
 
     function initialize() {
         currentLanguage = getInitialLanguage();
+        createLanguagePicker();
 
         var urlParams = new URLSearchParams(window.location.search);
         var isVietnamesePage = /(?:^|\/)vi(?:\/index\.html)?\/?$/i.test(window.location.pathname);
         var explicitlyReturningToVietnamese = urlParams.get('lang') === 'vi' || isVietnamesePage;
-        var isCanonicalHome = window.location.origin === 'https://keri.vn'
-            && window.location.pathname === '/'
+        var homeUrl = new URL(getVietnameseHomeUrl());
+        var isCanonicalHome = window.location.origin === homeUrl.origin
+            && window.location.pathname === homeUrl.pathname
             && !window.location.search
             && !window.location.hash;
 
         if (currentLanguage === 'vi' && explicitlyReturningToVietnamese && !isCanonicalHome) {
             localStorage.setItem('keri-language', 'vi');
-            window.location.replace('https://keri.vn/');
+            window.location.replace(homeUrl.href);
             return;
         }
         
