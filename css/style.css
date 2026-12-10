@@ -49,8 +49,8 @@
 .default-ltr-cache-1jy94d .logo {
     font-family: inherit;
     font-size: 3em;
-    color: red;
-    border-bottom: 4px solid red;
+    color: #0084FF;
+    border-bottom: 4px solid #0084FF;
     font-weight: 900;
     font-family: 'Bruno Ace SC', cursive;
     /* text-transform: uppercase; */
@@ -673,4 +673,34 @@ Google translate
 
 .warranty-policy::-webkit-scrollbar-thumb:hover {
     background: #555;
+}
+
+/* Button CTA Messenger Blue Color */
+.e8zpj0e1.default-ltr-cache-1lbapgz {
+    background: #0084FF !important;
+    border: 2px solid #0084FF !important;
+    color: white !important;
+    transition: all 0.3s ease !important;
+}
+
+.e8zpj0e1.default-ltr-cache-1lbapgz:hover {
+    background: #006edb !important;
+    border-color: #006edb !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.4);
+}
+
+/* Adjust header social icons to avoid language picker overlap */
+header ul.social {
+    margin-right: 180px;
+}
+
+@media (max-width: 768px) {
+    header ul.social {
+        margin-right: 0;
+    }
+    #language-picker {
+        top: 10px !important;
+        right: 10px !important;
+    }
 }

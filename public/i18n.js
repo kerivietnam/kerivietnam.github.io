@@ -16,7 +16,7 @@
 
     // Load translations from JSON file
     function loadTranslations(callback) {
-        fetch('./public/translations.json')
+        fetch('./public/translations.json?v=20261210-3')
             .then(function(response) {
                 if (!response.ok) {
                     throw new Error('Failed to load translations');
@@ -73,6 +73,12 @@
             }
         });
 
+        // Keep the legacy project selector label in sync with its translated button.
+        var projectLabel = document.querySelector('[data-uia="language-picker-header+label"]');
+        if (projectLabel) {
+            projectLabel.textContent = t('projects_label', lang);
+        }
+
         // Update language label in picker
         var langObj = languages.find(function(l) { return l.code === lang; });
         if (langObj && label) {
@@ -119,7 +125,7 @@
     function createLanguagePicker() {
         var style = document.createElement('style');
         style.textContent = [
-            '#language-picker { position: fixed; top: 28px; right: 28px; z-index: 2147483647; font-family: Arial, Helvetica, sans-serif; }',
+            '#language-picker { position: fixed; top: 28px; right: 28px; z-index: 999; font-family: Arial, Helvetica, sans-serif; }',
             'html.translated-ltr #language-picker, html.translated-rtl #language-picker { top: 76px; }',
             '#language-picker-toggle { align-items: center; background: #71859f; border: 2px solid #fff; border-radius: 7px; box-shadow: 0 0 0 2px rgba(32, 48, 66, .55); box-sizing: border-box; color: #fff; cursor: pointer; display: flex; font-size: 20px; height: 50px; justify-content: space-between; padding: 8px 22px; width: 166px; transition: all 0.3s ease; }',
             '#language-picker-toggle:hover { background: #5a6d85; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); }',
