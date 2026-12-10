@@ -109,6 +109,12 @@
     }
 
     function setLanguage(lang, updateUrl) {
+        if (lang === 'vi') {
+            localStorage.setItem('keri-language', 'vi');
+            window.location.assign('https://keri.vn/');
+            return;
+        }
+
         applyTranslations(lang);
         
         if (menu) {
@@ -242,10 +248,22 @@
 
     function initialize() {
         currentLanguage = getInitialLanguage();
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var isVietnamesePage = /(?:^|\/)vi(?:\/index\.html)?\/?$/i.test(window.location.pathname);
+        var explicitlyReturningToVietnamese = urlParams.get('lang') === 'vi' || isVietnamesePage;
+        var isCanonicalHome = window.location.origin === 'https://keri.vn'
+            && window.location.pathname === '/'
+            && !window.location.search
+            && !window.location.hash;
+
+        if (currentLanguage === 'vi' && explicitlyReturningToVietnamese && !isCanonicalHome) {
+            localStorage.setItem('keri-language', 'vi');
+            window.location.replace('https://keri.vn/');
+            return;
+        }
         
-        createLanguagePicker();
-        
-        // Load translations and apply them
+        // Load translations and apply them; language is selected by the page URL or saved preference.
         loadTranslations(function() {
             applyTranslations(currentLanguage);
         });
